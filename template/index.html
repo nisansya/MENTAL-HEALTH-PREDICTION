@@ -1,0 +1,186 @@
+<html>
+    <head>
+        <title>MindCheck</title>
+        <style>
+            body{
+                background:#F0F7FF;
+                font-family:Arial;
+                margin:0
+            }
+            .nav{
+                background:white;
+                padding:15px 30px;
+                display:flex;
+                justify-content:space-between;
+                box-shadow:0 2px 10px #ddd
+            }
+            .container{
+                display:flex;
+                gap:20px;
+                max-width:1100px;
+                margin:auto;
+                padding:20px
+            }
+            .card{
+                background:white;
+                padding:25px;
+                border-radius:15px;
+                flex:1;
+                box-shadow:0 2px 10px #ddd
+            }
+            label{
+                font-weight:bold;
+                display:block;
+                margin-top:12px
+            }
+            input,select{
+                width:100%;
+                padding:10px;
+                margin-top:5px;
+                border:1px solid #ddd;
+                border-radius:8px
+            }
+            .btn{
+                background:#2563EB;
+                color:white;
+                padding:13px;
+                border:none;
+                border-radius:10px;
+                width:100%;
+                font-size:16px;
+                cursor:pointer;
+                margin-top:20px
+            }
+            .circle{
+                width:130px;
+                height:130px;
+                border-radius:50%;
+                border:10px solid #2563EB;
+                display:flex;
+                align-items:center;
+                justify-content:center;
+                font-size:36px;
+                font-weight:bold;
+                margin:20px auto
+            }
+        </style>
+    </head>
+    <body>
+        <div class="nav">
+            <b>🧠 MindCheck</b>
+            <div>History | Profile</div>
+        </div>
+        <div class="container">
+            <div class="card">
+                <h2>📝 Input Details</h2>
+                <label>Age</label>
+                <input id="Age" type="number" value="22">
+                <label>Gender</label>
+                <select id="Gender">
+                    <option>Female</option>
+                    <option>Male</option>
+                </select>
+                <label>Country</label>
+                <select id="Country">
+                    <option>India</option>
+                    <option>USA</option>
+                    <option>Canada</option>
+                    <option>UK</option>
+                    <option>Australia</option>
+                    <option>Germany</option>
+                    <option>France</option>
+                    <option>Mexico</option>
+                    <option>Turkey</option>
+                    <option>Brazil</option>
+                    <option>Russia</option>
+                    <option>Japan</option>
+                    <option>South Korea</option>
+                    <option>Other</option>
+                </select>
+                <label>Academic Level</label>
+                <select id="Academic_Level">
+                    <option>High School</option>
+                    <option>Undergraduate</option>
+                    <option>Graduate</option>
+                </select>
+                <label>Most Used Platform</label>
+                <select id="Most_Used_Platform">
+                    <option>Instagram</option>
+                    <option>YouTube</option>
+                    <option>TikTok</option>
+                    <option>Facebook</option>
+                    <option>Snapchat</option>
+                    <option>LINE</option>
+                    <option>Twitter</option>
+                    <option>KakaoTalk</option>
+                    <option>Vkontakte</option>
+                    <option>WatsApp</option>
+                    <option>WeChat</option>
+                    <option>LinkedIn</option>
+                </select>
+                <label>Purpose Of Use</label>
+                <select id="Purpose_Of_Use">
+                    <option>Entertainment</option>
+                    <option>Education</option>
+                    <option>Socializing</option>
+                    <option>News</option>
+                </select>
+                <label>Avg Daily Usage Hours</label>
+                <input id="Avg_Daily_Usage_Hours" type="number" step="0.1" value="4.2">
+                <label>Daily Unlocks</label><input id="Daily_Unlocks" type="number" value="55">
+                <label>Study Hours</label>
+                <input id="Study_Hours" type="number" step="0.1" value="3">
+                <label>Physical Activity Hours</label>
+                <input id="Physical_Activity_Hours" type="number" step="0.1" value="1.5">
+                <label>Sleep Hours Per Night</label>
+                <input id="Sleep_Hours_Per_Night" type="number" step="0.1" value="7.5">
+                <label>Stress Level</label>
+                <select id="Stress_Level">
+                    <option>Low</option>
+                    <option>Medium</option>
+                    <option>High</option>
+                    <option>Very High</option>
+                </select>
+                <button class="btn" onclick="predict()">Predict Mental Health Score →</button>
+            </div>
+            <div class="card">
+                <h2>📊 Prediction Result</h2>
+                <div id="res" style="display:none;text-align:center">
+                    <div class="circle" id="scoreCircle">68</div>
+                    <h3>Mental Health Score</h3>
+                    <h2 id="riskText" style="color:green">✅ Low Risk</h2>
+                    <p id="tips"></p>
+                </div>
+                <p id="ph">Form bhar ke Predict dabao</p>
+            </div>
+        </div>
+        <script>
+            async function predict(){
+                let data = {
+                    Age: parseInt(document.getElementById("Age").value),
+                    Gender: document.getElementById("Gender").value,
+                    Country: document.getElementById("Country").value,
+                    Academic_Level: document.getElementById("Academic_Level").value,
+                    Most_Used_Platform: document.getElementById("Most_Used_Platform").value,
+                    Purpose_Of_Use: document.getElementById("Purpose_Of_Use").value,
+                    Avg_Daily_Usage_Hours: parseFloat(document.getElementById("Avg_Daily_Usage_Hours").value),
+                    Daily_Unlocks: parseInt(document.getElementById("Daily_Unlocks").value),
+                    Study_Hours: parseFloat(document.getElementById("Study_Hours").value),
+                    Physical_Activity_Hours: parseFloat(document.getElementById("Physical_Activity_Hours").value),
+                    Sleep_Hours_Per_Night: parseFloat(document.getElementById("Sleep_Hours_Per_Night").value),
+                    Stress_Level: document.getElementById("Stress_Level").value
+                };
+                console.log("Sending:", data);
+                const res = await fetch('/predict',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});
+                const out = await res.json();
+                console.log("Received:", out);
+                document.getElementById('ph').style.display='none';
+                document.getElementById('res').style.display='block';
+                document.getElementById('scoreCircle').innerText = Math.round(out.score) + "/10";
+                document.getElementById('riskText').innerText = out.risk;
+                document.getElementById('tips').innerText = out.tips;
+            }
+        </script>
+    </body>
+</html>
+    
