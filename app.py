@@ -12,7 +12,7 @@ top_countries= ['Other', 'USA', 'India', 'UK', 'Canada', 'Australia', 'Germany',
     
 @app.get('/')
 def get_home():
-    return FileResponse('index.html')
+    return FileResponse('template/index.html')
 
 @app.post('/predict')
 async def predict(request: Request):
